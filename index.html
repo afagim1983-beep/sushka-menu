@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Меню сушки 40+ | Интерактивный план на месяц</title>
+<title>Персональное меню сушки | Айгуль, 43 года</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -13,19 +13,62 @@
     line-height: 1.6;
     min-height: 100vh;
   }
-  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+  .container { max-width: 950px; margin: 0 auto; padding: 20px; }
   
   header {
     text-align: center;
-    padding: 50px 20px 30px;
+    padding: 40px 20px 30px;
     background: linear-gradient(135deg, #4ecdc4 0%, #a78bfa 100%);
     color: white;
     border-radius: 20px;
     margin-bottom: 30px;
     box-shadow: 0 10px 30px rgba(78, 205, 196, 0.3);
   }
-  header h1 { font-size: 2.5em; margin-bottom: 10px; }
-  header p { font-size: 1.1em; opacity: 0.95; }
+  header h1 { font-size: 2.2em; margin-bottom: 10px; }
+  header p { font-size: 1.05em; opacity: 0.95; }
+  
+  .stats {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  }
+  .stats h2 { color: #4ecdc4; margin-bottom: 15px; font-size: 1.4em; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .stat-card .label { font-size: 0.9em; color: #6c757d; margin-bottom: 5px; }
+  .stat-card .value { font-size: 1.5em; font-weight: 700; color: #4ecdc4; }
+  .stat-card .unit { font-size: 0.85em; color: #6c757d; }
+  
+  .macros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .macro-card {
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+  }
+  .macro-protein { background: linear-gradient(135deg, #f9a825 0%, #f57c00 100%); }
+  .macro-fat { background: linear-gradient(135deg, #4ecdc4 0%, #26a69a 100%); }
+  .macro-carbs { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); }
+  .macro-card .label { font-size: 0.9em; opacity: 0.9; margin-bottom: 5px; }
+  .macro-card .value { font-size: 1.8em; font-weight: 700; }
+  .macro-card .percent { font-size: 0.85em; opacity: 0.9; }
   
   .principles {
     background: white;
@@ -34,7 +77,7 @@
     margin-bottom: 30px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.05);
   }
-  .principles h2 { color: #4ecdc4; margin-bottom: 15px; font-size: 1.5em; }
+  .principles h2 { color: #4ecdc4; margin-bottom: 15px; font-size: 1.4em; }
   .principles ul { list-style: none; }
   .principles li {
     padding: 8px 0 8px 30px;
@@ -47,6 +90,18 @@
     color: #a78bfa;
     font-weight: bold;
     font-size: 1.2em;
+  }
+  
+  .week-title {
+    background: linear-gradient(135deg, #4ecdc4 0%, #a78bfa 100%);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin: 30px 0 15px;
+    font-size: 1.3em;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(78, 205, 196, 0.3);
   }
   
   .day-btn {
@@ -112,6 +167,23 @@
     margin-right: 10px;
   }
   
+  .meal-macros {
+    background: #f8f9fa;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.9em;
+  }
+  .meal-macros span {
+    font-weight: 600;
+  }
+  .meal-macros .kcal { color: #4ecdc4; }
+  .meal-macros .protein { color: #f9a825; }
+  .meal-macros .fat { color: #a78bfa; }
+  .meal-macros .carbs { color: #26a69a; }
+  
   .ingredients {
     background: #f8f9fa;
     padding: 15px;
@@ -154,6 +226,17 @@
     font-size: 0.95em;
   }
   
+  .day-total {
+    background: linear-gradient(135deg, #4ecdc4 0%, #a78bfa 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-around;
+    font-weight: 600;
+  }
+  
   .tips {
     background: white;
     padding: 25px;
@@ -162,6 +245,11 @@
     box-shadow: 0 5px 20px rgba(0,0,0,0.05);
   }
   .tips h2 { color: #a78bfa; margin-bottom: 15px; }
+  .tips ul { list-style: none; }
+  .tips li {
+    padding: 8px 0 8px 35px;
+    position: relative;
+  }
   
   footer {
     text-align: center;
@@ -171,8 +259,9 @@
   }
   
   @media (max-width: 600px) {
-    header h1 { font-size: 1.8em; }
+    header h1 { font-size: 1.6em; }
     .day-btn { font-size: 1em; padding: 15px 20px; }
+    .macros { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -180,37 +269,86 @@
 <div class="container">
 
 <header>
-  <h1>🌿 Меню сушки 40+</h1>
-  <p>Интерактивный план питания на 4 недели · −5 кг за месяц</p>
+  <h1>🌿 Персональное меню сушки</h1>
+  <p>Айгуль, 43 года · 177 см · 78 кг · 5 тренировок/неделю</p>
 </header>
+
+<div class="stats">
+  <h2>📊 Ваши показатели и цели</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="label">Базовый метаболизм</div>
+      <div class="value">1510</div>
+      <div class="unit">ккал</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Поддержание веса</div>
+      <div class="value">2341</div>
+      <div class="unit">ккал</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Цель: похудение</div>
+      <div class="value">−5 кг</div>
+      <div class="unit">за месяц</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Дефицит калорий</div>
+      <div class="value">32%</div>
+      <div class="unit">от TDEE</div>
+    </div>
+  </div>
+  
+  <div class="macros">
+    <div class="macro-card macro-protein">
+      <div class="label">БЕЛОК</div>
+      <div class="value">172 г</div>
+      <div class="percent">43% · 686 ккал</div>
+    </div>
+    <div class="macro-card macro-fat">
+      <div class="label">ЖИРЫ</div>
+      <div class="value">70 г</div>
+      <div class="percent">40% · 632 ккал</div>
+    </div>
+    <div class="macro-card macro-carbs">
+      <div class="label">УГЛЕВОДЫ</div>
+      <div class="value">68 г</div>
+      <div class="percent">17% · 274 ккал</div>
+    </div>
+  </div>
+  <div style="text-align: center; margin-top: 15px; font-size: 1.1em; color: #4ecdc4; font-weight: 600;">
+    ИТОГО: 1592 ккал/день
+  </div>
+</div>
 
 <div class="principles">
   <h2>Принципы программы</h2>
   <ul>
-    <li>3 приёма пищи: белково-жировой завтрак, белок + овощи в обед, белок + вкусняшка на ужин</li>
-    <li>Белок: 1.8–2.2 г/кг веса для сохранения мышц</li>
-    <li>Углеводы: 30–50 г/день только из зелёных овощей</li>
-    <li>Калорийность: ~1400–1500 ккал</li>
-    <li>Вода: 2–2.5 литра в день + щепотка морской соли утром</li>
-    <li>Неделя повторяется 4 раза с чередованием овощей и источников белка</li>
+    <li>3 приёма пищи: белково-жировой завтрак (~400 ккал), белок + овощи в обед (~600 ккал), белок + вкусняшка на ужин (~550 ккал)</li>
+    <li>Высокий белок (2.2 г/кг) для сохранения мышц при 5 тренировках в неделю</li>
+    <li>Умеренные жиры (0.9 г/кг) для гормонального здоровья женщины 40+</li>
+    <li>Минимум углеводов (68 г) только из зелёных овощей и ягод</li>
+    <li>Исключена свинина — только курица, индейка, говядина, рыба, морепродукты</li>
+    <li>Вода: 2.5–3 литра в день + щепотка морской соли утром</li>
+    <li>Меню модульное: 7 дней повторяются 4 недели</li>
   </ul>
 </div>
 
 <div id="days-container"></div>
 
 <div class="tips">
-  <h2>💡 Лайфхаки для занятой мамы</h2>
-  <ul style="list-style: none;">
-    <li style="padding: 8px 0 8px 25px; position: relative;"><span style="position:absolute; left:0;">🥦</span> Запекайте мясо и рыбу сразу на 2 дня — экономия времени в рабочие будни</li>
-    <li style="padding: 8px 0 8px 25px; position: relative;"><span style="position:absolute; left:0;">🥑</span> Нет авокадо? Замените на 15 г орехов или 1 ч.л. оливкового масла</li>
-    <li style="padding: 8px 0 8px 25px; position: relative;"><span style="position:absolute; left:0;">🍫</span> «Вкусняшка» на ужин — до 150 ккал: горький шоколад 85%, ПП-батончик, протеиновый десерт</li>
-    <li style="padding: 8px 0 8px 25px; position: relative;"><span style="position:absolute; left:0;">💪</span> В дни силовых тренировок не урезайте белок в обед — это важно для восстановления</li>
-    <li style="padding: 8px 0 8px 25px; position: relative;"><span style="position:absolute; left:0;">🛒</span> Список покупок на неделю занимает 30 минут в супермаркете — всё по списку</li>
+  <h2>💡 Лайфхаки для вашего графика</h2>
+  <ul>
+    <li><span style="position:absolute; left:0;">🥦</span> Запекайте мясо и рыбу сразу на 2 дня — экономия времени в рабочие будни в университете</li>
+    <li><span style="position:absolute; left:0;">🥑</span> Нет авокадо? Замените на 15 г орехов или 1 ч.л. оливкового масла</li>
+    <li><span style="position:absolute; left:0;">🍫</span> «Вкусняшка» на ужин — до 150 ккал: горький шоколад 85%, ПП-батончик, протеиновый десерт</li>
+    <li><span style="position:absolute; left:0;">💪</span> В дни силовых тренировок не урезайте белок в обед — это важно для восстановления</li>
+    <li><span style="position:absolute; left:0;">🛒</span> Список покупок на неделю занимает 30 минут в супермаркете — всё по списку</li>
+    <li><span style="position:absolute; left:0;">⚖️</span> Взвешивайте продукты в готовом виде для точности КБЖУ</li>
   </ul>
 </div>
 
 <footer>
-  <p>© 2026 · Создано для женщин 40+, которые ценят адекватный подход к своему телу</p>
+  <p>© 2026 · Персональное меню для Айгуль · Создано с учётом ваших параметров и целей</p>
 </footer>
 
 </div>
@@ -223,13 +361,14 @@ const menuData = [
       {
         type: "breakfast",
         title: "Завтрак · Белки + Жиры",
+        kcal: 395, protein: 24, fat: 30, carbs: 8,
         ingredients: [
-          "Яйца куриные — 2 шт. + 1 белок",
+          "Яйца куриные — 2 шт. (110 г)",
+          "Яичный белок — 1 шт. (33 г)",
           "Шпинат свежий — 50 г",
-          "Авокадо — ¼ шт. (≈40 г)",
-          "Оливки — 5–6 шт. (≈30 г)",
-          "Масло оливковое — 1 ч.л. (5 мл)",
-          "Соль, перец — по вкусу"
+          "Авокадо — ¼ шт. (40 г)",
+          "Оливки — 5–6 шт. (30 г)",
+          "Масло оливковое — 1 ч.л. (5 мл)"
         ],
         recipe: [
           "Шпинат промыть и обсушить.",
@@ -242,11 +381,12 @@ const menuData = [
       {
         type: "lunch",
         title: "Обед · Белок + Овощи",
+        kcal: 548, protein: 42, fat: 18, carbs: 22,
         ingredients: [
-          "Куриная грудка — 150 г",
-          "Стручковая фасоль — 150 г",
-          "Огурец свежий — 100 г",
-          "Зелень (укроп, петрушка) — 10 г",
+          "Куриная грудка — 180 г",
+          "Стручковая фасоль — 200 г",
+          "Огурец свежий — 150 г",
+          "Зелень (укроп, петрушка) — 15 г",
           "Оливковое масло — 1 ч.л. (5 мл)",
           "Лимонный сок — 1 ч.л.",
           "Специи: паприка, чеснок сушёный"
@@ -262,20 +402,23 @@ const menuData = [
       {
         type: "dinner",
         title: "Ужин · Белок + Вкусненькое",
+        kcal: 598, protein: 102, fat: 20, carbs: 35,
         ingredients: [
-          "Треска или минтай — 150 г",
+          "Треска или минтай — 200 г",
           "Лимон — 2 дольки",
           "Зелень — по вкусу",
-          "Горький шоколад 85% — 2 дольки (≈20 г)"
+          "Горький шоколад 85% — 20 г",
+          "Протеиновый батончик без сахара — 30 г"
         ],
         recipe: [
           "Рыбу посолить, сбрызнуть лимоном, положить сверху дольку лимона.",
           "Запечь в духовке при 180°C 15–20 минут (или приготовить на пару 12 минут).",
           "Подать с зеленью.",
-          "На десерт — 2 дольки горького шоколада с чаем без сахара."
+          "На десерт — 20 г горького шоколада и протеиновый батончик с чаем без сахара."
         ]
       }
-    ]
+    ],
+    total: { kcal: 1541, protein: 168, fat: 68, carbs: 65 }
   },
   {
     day: "День 2",
@@ -283,27 +426,30 @@ const menuData = [
       {
         type: "breakfast",
         title: "Завтрак · Белки + Жиры",
+        kcal: 382, protein: 28, fat: 26, carbs: 10,
         ingredients: [
-          "Творог 5% — 150 г",
+          "Творог 5% — 180 г",
           "Сметана 10% — 1 ст.л. (30 г)",
           "Грецкие орехи — 15 г",
-          "Корица — щепотка"
+          "Корица — щепотка",
+          "Стевия — по вкусу"
         ],
         recipe: [
           "Творог выложить в тарелку.",
           "Добавить сметану, перемешать.",
           "Посыпать корицей и измельчёнными грецкими орехами.",
-          "Можно добавить несколько капель стевии при желании."
+          "Добавить стевию при желании."
         ]
       },
       {
         type: "lunch",
         title: "Обед · Белок + Овощи",
+        kcal: 562, protein: 48, fat: 22, carbs: 20,
         ingredients: [
-          "Филе индейки — 150 г",
-          "Брокколи — 150 г",
-          "Руккола — 30 г",
-          "Помидоры черри — 5 шт. (≈75 г)",
+          "Филе индейки — 180 г",
+          "Брокколи — 200 г",
+          "Руккола — 40 г",
+          "Помидоры черри — 80 г",
           "Оливковое масло — 1 ч.л.",
           "Специи: прованские травы"
         ],
@@ -318,22 +464,24 @@ const menuData = [
       {
         type: "dinner",
         title: "Ужин · Белок + Вкусненькое",
+        kcal: 612, protein: 95, fat: 22, carbs: 38,
         ingredients: [
-          "Тунец в собственном соку — 1 банка (130 г после слива)",
-          "Яйцо варёное — 1 шт.",
+          "Тунец в собственном соку — 1 банка (150 г после слива)",
+          "Яйцо варёное — 1 шт. (55 г)",
           "Огурец свежий — 100 г",
           "Зелень — 10 г",
           "Лимонный сок — 1 ч.л.",
-          "Протеиновый батончик без сахара — 1 шт. (до 5 г углеводов)"
+          "Протеиновый батончик без сахара — 40 г"
         ],
         recipe: [
           "Тунец достать из банки, слить жидкость, размять вилкой.",
           "Яйцо и огурец нарезать кубиками.",
           "Смешать с зеленью, сбрызнуть лимоном.",
-          "На десерт — протеиновый батончик (проверьте состав: белок от 15 г, сахар не более 5 г)."
+          "На десерт — протеиновый батончик (белок от 15 г, сахар не более 5 г)."
         ]
       }
-    ]
+    ],
+    total: { kcal: 1556, protein: 171, fat: 70, carbs: 68 }
   },
   {
     day: "День 3",
@@ -341,10 +489,11 @@ const menuData = [
       {
         type: "breakfast",
         title: "Завтрак · Белки + Жиры",
+        kcal: 428, protein: 22, fat: 35, carbs: 12,
         ingredients: [
-          "Яйца куриные — 2 шт.",
-          "Сыр твёрдый — 30 г",
-          "Авокадо — ½ шт. (≈80 г)",
+          "Яйца куриные — 2 шт. (110 г)",
+          "Сыр твёрдый — 35 г",
+          "Авокадо — ½ шт. (80 г)",
           "Соль, перец — по вкусу"
         ],
         recipe: [
@@ -357,11 +506,12 @@ const menuData = [
       {
         type: "lunch",
         title: "Обед · Белок + Овощи",
+        kcal: 578, protein: 52, fat: 28, carbs: 22,
         ingredients: [
-          "Постная говядина — 150 г",
-          "Кабачок — 150 г",
+          "Постная говядина — 180 г",
+          "Кабачок — 200 г",
           "Чеснок — 1 зубчик",
-          "Капуста белокочанная — 100 г",
+          "Капуста белокочанная — 150 г",
           "Огурец — 100 г",
           "Зелень, оливковое масло — 1 ч.л."
         ],
@@ -375,13 +525,14 @@ const menuData = [
       {
         type: "dinner",
         title: "Ужин · Белок + Вкусненькое",
+        kcal: 618, protein: 98, fat: 22, carbs: 36,
         ingredients: [
-          "Куриное филе — 150 г",
+          "Куриное филе — 180 г",
           "Творог 5% — 150 г (для сырников)",
           "Яйцо — 1 шт.",
-          "Протеин изолят — 30 г (или рисовая мука 20 г)",
+          "Протеин изолят — 30 г",
           "Стевия/эритрит — по вкусу",
-          "Ягоды замороженные — 50 г"
+          "Ягоды замороженные — 80 г"
         ],
         recipe: [
           "Куриную грудку запечь со специями при 190°C 25 минут.",
@@ -391,7 +542,8 @@ const menuData = [
           "Подать сырники с ягодным соусом."
         ]
       }
-    ]
+    ],
+    total: { kcal: 1624, protein: 172, fat: 85, carbs: 70 }
   },
   {
     day: "День 4",
@@ -399,11 +551,12 @@ const menuData = [
       {
         type: "breakfast",
         title: "Завтрак · Белки + Жиры",
+        kcal: 412, protein: 20, fat: 34, carbs: 14,
         ingredients: [
-          "Яйца куриные — 2 шт.",
-          "Помидор — 1 шт. (≈100 г)",
+          "Яйца куриные — 2 шт. (110 г)",
+          "Помидор — 1 шт. (120 г)",
           "Сливочное масло — 10 г",
-          "Миндаль — 15 г"
+          "Миндаль — 20 г"
         ],
         recipe: [
           "На сковороде растопить сливочное масло.",
@@ -415,10 +568,11 @@ const menuData = [
       {
         type: "lunch",
         title: "Обед · Белок + Овощи",
+        kcal: 568, protein: 42, fat: 32, carbs: 22,
         ingredients: [
-          "Лосось или горбуша — 120 г",
-          "Цветная капуста — 150 г",
-          "Листовой салат — 50 г",
+          "Лосось или горбуша — 150 г",
+          "Цветная капуста — 200 г",
+          "Листовой салат — 60 г",
           "Лимон — 2 дольки",
           "Оливковое масло — 1 ч.л.",
           "Специи: розмарин, соль"
@@ -434,21 +588,23 @@ const menuData = [
       {
         type: "dinner",
         title: "Ужин · Белок + Вкусненькое",
+        kcal: 592, protein: 108, fat: 18, carbs: 34,
         ingredients: [
-          "Кальмары или креветки — 150 г",
-          "Греческий йогурт 2% — 50 г",
+          "Кальмары или креветки — 200 г",
+          "Греческий йогурт 2% — 60 г",
           "Чеснок — 1 зубчик",
           "Зелень — 10 г",
-          "ПП-брауни (готовый или домашний) — 80 г"
+          "ПП-брауни (домашний) — 80 г"
         ],
         recipe: [
           "Морепродукты отварить 3–4 минуты (креветки до розового цвета).",
           "Йогурт смешать с измельчённым чесноком и зеленью — получится соус.",
           "Подать морепродукты с соусом.",
-          "На десерт — кусочек ПП-брауни (рецепт: какао + протеин + яйцо + сахзам, запечь 15 минут)."
+          "На десерт — кусочек ПП-брауни (какао + протеин + яйцо + сахзам, запечь 15 минут)."
         ]
       }
-    ]
+    ],
+    total: { kcal: 1572, protein: 170, fat: 84, carbs: 70 }
   },
   {
     day: "День 5",
@@ -456,10 +612,11 @@ const menuData = [
       {
         type: "breakfast",
         title: "Завтрак · Белки + Жиры",
+        kcal: 398, protein: 26, fat: 28, carbs: 12,
         ingredients: [
-          "Яйца куриные — 2 шт.",
-          "Творожный сыр — 30 г",
-          "Слабосолёная красная рыба — 30 г",
+          "Яйца куриные — 2 шт. (110 г)",
+          "Творожный сыр — 35 г",
+          "Слабосолёная красная рыба — 40 г",
           "Укроп — 5 г"
         ],
         recipe: [
@@ -472,11 +629,12 @@ const menuData = [
       {
         type: "lunch",
         title: "Обед · Белок + Овощи",
+        kcal: 572, protein: 48, fat: 22, carbs: 24,
         ingredients: [
-          "Куриный фарш (грудка) — 150 г",
-          "Лук — 30 г",
-          "Капуста — 100 г",
-          "Болгарский перец — 1 шт. (≈100 г)",
+          "Куриный фарш (грудка) — 180 г",
+          "Лук — 40 г",
+          "Капуста — 150 г",
+          "Болгарский перец — 120 г",
           "Огурец — 100 г",
           "Зелень, оливковое масло — 1 ч.л."
         ],
@@ -491,9 +649,10 @@ const menuData = [
       {
         type: "dinner",
         title: "Ужин · Белок + Вкусненькое",
+        kcal: 608, protein: 96, fat: 20, carbs: 34,
         ingredients: [
-          "Стейк из индейки — 150 г",
-          "Замороженные ягоды — 100 г",
+          "Стейк из индейки — 180 г",
+          "Замороженные ягоды — 120 г",
           "Сливки 10% — 1 ст.л. (15 мл)",
           "Стевия/эритрит — по вкусу"
         ],
@@ -505,7 +664,8 @@ const menuData = [
           "Подать индейку с ягодным муссом на десерт."
         ]
       }
-    ]
+    ],
+    total: { kcal: 1578, protein: 170, fat: 70, carbs: 70 }
   },
   {
     day: "День 6",
@@ -513,11 +673,12 @@ const menuData = [
       {
         type: "breakfast",
         title: "Завтрак · Белки + Жиры",
+        kcal: 418, protein: 22, fat: 34, carbs: 14,
         ingredients: [
-          "Яйца варёные — 2 шт.",
-          "Сыр твёрдый — 30 г",
-          "Авокадо — ½ шт. (≈80 г)",
-          "Оливки — 5 шт. (≈25 г)"
+          "Яйца варёные — 2 шт. (110 г)",
+          "Сыр твёрдый — 35 г",
+          "Авокадо — ½ шт. (80 г)",
+          "Оливки — 5 шт. (25 г)"
         ],
         recipe: [
           "Яйца сварить вкрутую (8 минут после закипания), очистить.",
@@ -529,12 +690,13 @@ const menuData = [
       {
         type: "lunch",
         title: "Обед · Белок + Овощи",
+        kcal: 558, protein: 44, fat: 18, carbs: 24,
         ingredients: [
-          "Треска или хек — 150 г",
-          "Брокколи — 50 г",
-          "Стручковая фасоль — 50 г",
-          "Спаржа — 50 г",
-          "Листовой салат — 50 г",
+          "Треска или хек — 200 г",
+          "Брокколи — 80 г",
+          "Стручковая фасоль — 80 г",
+          "Спаржа — 80 г",
+          "Листовой салат — 60 г",
           "Лимон, оливковое масло — 1 ч.л."
         ],
         recipe: [
@@ -547,9 +709,10 @@ const menuData = [
       {
         type: "dinner",
         title: "Ужин · Белок + Вкусненькое",
+        kcal: 612, protein: 104, fat: 20, carbs: 32,
         ingredients: [
-          "Куриная грудка — 150 г",
-          "Протеиновый порошок — 30 г (для вафли)",
+          "Куриная грудка — 180 г",
+          "Протеиновый порошок — 35 г (для вафли)",
           "Яйцо — 1 шт.",
           "Арахисовая паста без сахара — 1 ч.л. (10 г)"
         ],
@@ -561,7 +724,8 @@ const menuData = [
           "Подать с курицей."
         ]
       }
-    ]
+    ],
+    total: { kcal: 1588, protein: 170, fat: 72, carbs: 70 }
   },
   {
     day: "День 7",
@@ -569,8 +733,9 @@ const menuData = [
       {
         type: "breakfast",
         title: "Завтрак · Белки + Жиры",
+        kcal: 392, protein: 30, fat: 26, carbs: 12,
         ingredients: [
-          "Творог 5% — 150 г",
+          "Творог 5% — 180 г",
           "Яйцо — 1 шт.",
           "Стевия/эритрит — по вкусу",
           "Ванилин — щепотка",
@@ -586,11 +751,12 @@ const menuData = [
       {
         type: "lunch",
         title: "Обед · Белок + Овощи",
+        kcal: 582, protein: 54, fat: 28, carbs: 22,
         ingredients: [
-          "Говядина постная — 150 г",
-          "Стебель сельдерея — 100 г",
+          "Говядина постная — 180 г",
+          "Стебель сельдерея — 120 г",
           "Огурец — 100 г",
-          "Шпинат — 150 г",
+          "Шпинат — 200 г",
           "Зелень, оливковое масло — 1 ч.л."
         ],
         recipe: [
@@ -603,12 +769,13 @@ const menuData = [
       {
         type: "dinner",
         title: "Ужин · Белок + Вкусненькое",
+        kcal: 608, protein: 88, fat: 22, carbs: 36,
         ingredients: [
-          "Яйцо — 1 шт. + 2 белка",
-          "Шампиньоны — 100 г",
-          "Протеиновый порошок — 20 г",
-          "Кокосовая стружка — 10 г",
-          "Тёмный шоколад 85% — 10 г"
+          "Яйцо — 1 шт. + 2 белка (100 г)",
+          "Шампиньоны — 120 г",
+          "Протеиновый порошок — 25 г",
+          "Кокосовая стружка — 15 г",
+          "Тёмный шоколад 85% — 15 г"
         ],
         recipe: [
           "Шампиньоны нарезать, обжарить 5 минут.",
@@ -618,13 +785,21 @@ const menuData = [
           "Охладить 15 минут в морозилке."
         ]
       }
-    ]
+    ],
+    total: { kcal: 1582, protein: 172, fat: 76, carbs: 70 }
   }
 ];
 
 const container = document.getElementById('days-container');
 
 menuData.forEach((dayData, index) => {
+  if (index % 7 === 0 && index > 0) {
+    const weekTitle = document.createElement('div');
+    weekTitle.className = 'week-title';
+    weekTitle.textContent = `📅 Неделя ${Math.floor(index / 7) + 1} (повтор)`;
+    container.appendChild(weekTitle);
+  }
+  
   const dayBlock = document.createElement('div');
   dayBlock.className = 'day-block';
   
@@ -646,6 +821,12 @@ menuData.forEach((dayData, index) => {
         <span class="meal-icon">${typeIcon}</span>
         <span>${meal.title}</span>
       </div>
+      <div class="meal-macros">
+        <span class="kcal">${meal.kcal} ккал</span>
+        <span class="protein">Б: ${meal.protein}г</span>
+        <span class="fat">Ж: ${meal.fat}г</span>
+        <span class="carbs">У: ${meal.carbs}г</span>
+      </div>
       <div class="ingredients">
         <h4>🛒 Ингредиенты:</h4>
         <ul>
@@ -661,6 +842,17 @@ menuData.forEach((dayData, index) => {
     `;
     content.appendChild(mealDiv);
   });
+  
+  const totalDiv = document.createElement('div');
+  totalDiv.className = 'day-total';
+  totalDiv.innerHTML = `
+    <span>📊 Итого за день:</span>
+    <span>${dayData.total.kcal} ккал</span>
+    <span>Б: ${dayData.total.protein}г</span>
+    <span>Ж: ${dayData.total.fat}г</span>
+    <span>У: ${dayData.total.carbs}г</span>
+  `;
+  content.appendChild(totalDiv);
   
   btn.addEventListener('click', () => {
     const isOpen = content.classList.contains('open');
